@@ -1,0 +1,40 @@
+/* MeetQyl light theme. Linked with media="(prefers-color-scheme: light)"; the theme switch in
+   assets/js/main.js sets that media to "all" or "not all". html[lang] outranks :root in styles.css. */
+
+html[lang] {
+  color-scheme: light;
+  --color-bg: #F7F7FC;
+  --color-bg-elevated: #FFFFFF;
+  --color-surface: rgba(255, 255, 255, 0.72);
+  --color-surface-strong: rgba(255, 255, 255, 0.9);
+  --color-surface-hover: #FFFFFF;
+  --color-border: rgba(15, 23, 72, 0.12);
+  --color-border-soft: rgba(15, 23, 72, 0.06);
+  --color-text: #0B1033;
+  --color-text-secondary: #3D4470;
+  --color-text-muted: #545B85;
+  --color-link: #1D4ED8;
+  --color-accent: #0E7490;
+  --color-accent-soft: rgba(34, 211, 238, 0.12);
+  --color-accent-border: rgba(14, 116, 144, 0.35);
+  --color-violet-soft: rgba(139, 92, 246, 0.12);
+  --color-violet-border: rgba(109, 40, 217, 0.30);
+  --color-focus: #1D4ED8;
+  --color-cta-bg: #0B1033;
+  --color-cta-text: #FFFFFF;
+  --color-cta-hover: #1E2560;
+  --color-nav-bg: rgba(247, 247, 252, 0.78);
+  --color-glow-cyan: rgba(34, 211, 238, 0.18);
+  --color-glow-violet: rgba(139, 92, 246, 0.16);
+  --color-glow-magenta: rgba(217, 70, 239, 0.12);
+  --color-shadow: rgba(15, 23, 72, 0.22);
+  --color-shadow-soft: rgba(15, 23, 72, 0.10);
+  --color-window-glow: rgba(139, 92, 246, 0.22);
+  --color-overlay: rgba(247, 247, 252, 0.97);
+  --color-rec: #E11D48;
+  --text-gradient: linear-gradient(90deg, #0E7490 0%, #1D4ED8 30%, #6D28D9 65%, #A21CAF 100%);
+}
+
+/* The switch shows the mode you would switch to */
+.theme-toggle .icon-sun { display: none; }
+.theme-toggle .icon-moon { display: block; }
