@@ -1006,19 +1006,26 @@ html:not(.js) .js-only, html:not(.js) .demo-ctl .btn { display: none; }
 
 /* ---------- Nav sizing and step alignment ---------- */
 
-/* On the desktop bar the CTA matches the link text size and the theme toggle's height; the
-   phone menu keeps its larger touch-friendly button. */
+/* On the desktop bar the CTA is a quiet pill: link-sized text, a soft accent tint instead of a
+   solid fill, and the same height as the theme switch. The phone menu keeps its larger,
+   touch-friendly button. */
 @media (min-width: 861px) {
   .nav-links a.btn-primary {
-    height: 36px;
+    height: 30px;
     min-height: 0;
-    padding: 0 var(--space-4);
-    font-size: var(--font-size-sm);
+    padding: 0 var(--space-3);
+    font-size: 14px;
+    font-weight: 600;
+    background: var(--color-accent-soft);
+    border-color: var(--color-accent-border);
     box-shadow: none;
   }
+  .nav-links a.btn-primary,
+  .nav-links a.btn-primary:hover { color: var(--color-text); }
+  .nav-links a.btn-primary:hover { background: var(--color-surface-hover); transform: none; }
+  .theme-toggle { width: 30px; height: 30px; border-radius: var(--radius-pill); }
+  .theme-toggle svg { width: 14px; height: 14px; }
 }
-.theme-toggle { width: 36px; height: 36px; }
-.theme-toggle svg { width: 16px; height: 16px; }
 
 /* Each step shares the same rows (visual, number, title, text), so 1, 2 and 3 line up
    even when one visual is taller. */
