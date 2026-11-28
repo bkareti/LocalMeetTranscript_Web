@@ -32,6 +32,7 @@
   <link rel="stylesheet" href="assets/css/styles.css">
   <script>document.documentElement.classList.add("js");</script>
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/demos.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -91,16 +92,56 @@
               No account
             </li>
           </ul>
+          <button type="button" class="btn btn-soon btn-small rec-try js-only" aria-controls="rec-pill" aria-pressed="false">Try the floating recorder <kbd data-keys>⌥⌘R</kbd></button>
         </div>
 
-        <figure class="hero-visual fade-wrap reveal">
-          <div class="mac-window fade-bottom">
-            <img src="assets/img/shot-search-1600.webp"
-                 srcset="assets/img/shot-search-800.webp 800w, assets/img/shot-search-1600.webp 1600w"
-                 sizes="(max-width: 1120px) 92vw, 1040px"
-                 width="1600" height="807"
-                 fetchpriority="high"
-                 alt="The MeetQyl window showing a search for the word launch, with matching lines from four meetings grouped by meeting.">
+        <!-- Hero demo (about 17 s loop): a call starts → MeetQyl asks to record → the floating overlay records, pauses, resumes, stops →
+             transcript → notes → a click on a note's source lights up its line. Without JS, or with reduced motion, it shows the finished notes. -->
+        <figure class="hero-visual fade-wrap reveal" id="hero-demo" aria-labelledby="hero-demo-cap">
+          <figcaption id="hero-demo-cap" class="visually-hidden">Animated sample of MeetQyl with a made-up meeting called Q3 launch sync. When the call starts, MeetQyl asks whether to record it. The floating recorder records the microphone and the meeting audio, is paused and resumed, then stopped. MeetQyl transcribes on the Mac, shows each line with its speaker and time, and drafts a summary, a decision and an action item. Clicking the action item's source highlights the line it came from.</figcaption>
+          <div class="hd-stage" aria-hidden="true">
+            <div class="mac-window hd" data-s="done">
+              <div class="hd-top">
+                <b>Q3 launch sync</b>
+                <span class="hd-st"><span class="rec-dot"></span><span class="hd-status">Notes drafted on your Mac</span></span>
+              </div>
+              <div class="hd-body">
+                <div class="hd-tx">
+                  <div class="track"><span>Mic</span><span class="wave"></span></div>
+                  <div class="track"><span>Meeting audio</span><span class="wave"></span></div>
+                  <p class="label-h">Transcript</p>
+                  <div class="line" data-at="1"><time>01:04</time><b>Alex</b><p>Let’s lock the launch date for the 14th.</p></div>
+                  <div class="line" data-at="2"><time>01:12</time><b>Sam</b><p>Design needs two more days for onboarding.</p></div>
+                  <div class="line" data-at="3"><time>01:25</time><b>Alex</b><p>Okay, the launch moves to the 16th.</p></div>
+                  <div class="line lk link" data-at="4"><time>01:38</time><b>Priya</b><p>I’ll send the updated plan to the team by Friday.</p></div>
+                </div>
+                <div class="hd-notes">
+                  <div class="nt" data-at="5"><p class="label-h">Summary</p><p>The launch moves two days so design can finish onboarding.</p></div>
+                  <div class="nt" data-at="6"><p class="label-h">Decisions</p><p>Launch on the 16th.</p></div>
+                  <div class="nt" data-at="7"><p class="label-h">Action items</p><p class="lk link">Priya: send the updated plan by Friday <span class="src">↳ 01:38</span></p></div>
+                </div>
+              </div>
+            </div>
+            <div class="hd-alert">
+              <picture>
+                <source srcset="assets/img/app-icon-light-64.webp" media="(prefers-color-scheme: light)">
+                <img src="assets/img/app-icon-dark-64.webp" width="32" height="32" alt="" loading="lazy" decoding="async">
+              </picture>
+              <span class="hd-alert-txt"><b>MeetQyl</b>A call started. Record this meeting?<small>Remember to tell everyone.</small></span>
+              <span class="hd-alert-btns"><span class="btn btn-primary btn-small hd-yes">Record</span><span class="btn btn-secondary btn-small">Not now</span></span>
+            </div>
+            <div class="rec-pill hd-pill">
+              <span class="rec-dot"></span>
+              <span class="rp-txt"><b class="rp-label">Recording</b> <span class="rp-time">00:00</span></span>
+              <span class="wave"></span>
+              <span class="rp-btn rp-pause"></span>
+              <span class="rp-btn rp-stop"></span>
+            </div>
+            <svg class="hd-cursor" viewBox="0 0 24 24"><path d="M5 2.5l14 9.2-6.2 1.3 3.6 6.6-2.6 1.4-3.6-6.6L5.5 19z"/></svg>
+          </div>
+          <div class="demo-ctl">
+            <button type="button" class="btn btn-secondary btn-small demo-toggle">Pause demo</button>
+            <span class="demo-note">Sample meeting with made-up content.</span>
           </div>
         </figure>
       </div>
@@ -147,6 +188,146 @@
             <p>A floating recorder you can drag anywhere, a menu bar control, <kbd>⌥⌘R</kbd> from any app, and clean Markdown export. If you turn it on, MeetQyl asks whether to record when a call starts.</p>
           </li>
         </ul>
+
+        <!-- Search demo: every line stays in place; matches are marked and the rest dim, so nothing shifts. -->
+        <div class="sd q reveal" id="search-demo">
+          <div class="mac-window sd-win">
+            <div class="sd-bar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+              <label class="visually-hidden" for="sd-q">Search the sample meetings</label>
+              <input id="sd-q" type="search" value="launch" placeholder="Search all meetings" autocomplete="off" spellcheck="false" aria-describedby="sd-count">
+              <kbd class="js-only" aria-hidden="true">/</kbd>
+            </div>
+            <div class="sd-sugg js-only" role="group" aria-label="Suggested searches">
+              <span aria-hidden="true">Try</span>
+              <button type="button" class="btn btn-secondary btn-small" aria-pressed="true">launch</button>
+              <button type="button" class="btn btn-secondary btn-small" aria-pressed="false">budget</button>
+              <button type="button" class="btn btn-secondary btn-small" aria-pressed="false">onboarding</button>
+            </div>
+            <p class="sd-count" id="sd-count" aria-live="polite">4 lines in 4 meetings</p>
+            <div class="sd-res">
+              <div class="sd-m">
+                <p class="sd-mt">Q3 launch sync <span>Tue</span></p>
+                <ul>
+                  <li class="line hit"><time>01:04</time><b>Alex</b><p>Let’s lock the <mark>launch</mark> date for the 14th.</p></li>
+                  <li class="line"><time>01:12</time><b>Sam</b><p>Design needs two more days for onboarding.</p></li>
+                  <li class="line"><time>01:38</time><b>Priya</b><p>I’ll send the updated plan to the team by Friday.</p></li>
+                </ul>
+              </div>
+              <div class="sd-m">
+                <p class="sd-mt">Design review <span>Wed</span></p>
+                <ul>
+                  <li class="line"><time>04:20</time><b>Sam</b><p>The new onboarding flow is down to three screens.</p></li>
+                  <li class="line hit"><time>06:02</time><b>Jordan</b><p>Can we reuse the <mark>launch</mark> banner artwork?</p></li>
+                  <li class="line"><time>09:45</time><b>Sam</b><p>Let’s test it with five people next week.</p></li>
+                </ul>
+              </div>
+              <div class="sd-m">
+                <p class="sd-mt">Budget check-in <span>Thu</span></p>
+                <ul>
+                  <li class="line"><time>02:10</time><b>Morgan</b><p>We’re under budget for the quarter.</p></li>
+                  <li class="line hit"><time>05:33</time><b>Alex</b><p>Keep some budget for <mark>launch</mark> ads.</p></li>
+                  <li class="line"><time>07:18</time><b>Morgan</b><p>I’ll share the numbers on Monday.</p></li>
+                </ul>
+              </div>
+              <div class="sd-m">
+                <p class="sd-mt">Customer call <span>Fri</span></p>
+                <ul>
+                  <li class="line"><time>03:05</time><b>Riley</b><p>Onboarding took our team under ten minutes.</p></li>
+                  <li class="line hit"><time>08:40</time><b>Riley</b><p>When does the new version <mark>launch</mark>?</p></li>
+                  <li class="line"><time>12:15</time><b>Jordan</b><p>I’ll follow up with the onboarding guide.</p></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <p class="demo-note">Sample meetings with made-up content.<span class="js-only"> Press <kbd>/</kbd> to search from anywhere on this page.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who it's for: tabs with JS; without JS all four panels show one after another. Sample notes are made up. -->
+    <section class="section" id="use-cases" aria-labelledby="uses-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Who it’s for</span>
+          <h2 id="uses-title">Made for the calls <span class="gradient-text">that matter.</span></h2>
+          <p>Stay in the conversation. MeetQyl keeps the notes.</p>
+        </div>
+        <div class="uses reveal">
+          <div class="uses-tabs js-only" role="tablist" aria-label="Who MeetQyl is for">
+            <button type="button" role="tab" class="btn btn-secondary" id="use-tab-work" aria-controls="use-work" aria-selected="true">Employees</button>
+            <button type="button" role="tab" class="btn btn-secondary" id="use-tab-study" aria-controls="use-study" aria-selected="false" tabindex="-1">Students</button>
+            <button type="button" role="tab" class="btn btn-secondary" id="use-tab-interview" aria-controls="use-interview" aria-selected="false" tabindex="-1">Interviews</button>
+            <button type="button" role="tab" class="btn btn-secondary" id="use-tab-client" aria-controls="use-client" aria-selected="false" tabindex="-1">Client calls</button>
+          </div>
+          <div class="uses-panels">
+            <div class="uses-panel on" id="use-work" role="tabpanel" aria-labelledby="use-tab-work" tabindex="0">
+              <div class="uses-copy">
+                <h3>Team meetings and 1:1s</h3>
+                <p>Stay in the discussion instead of typing notes. MeetQyl drafts the summary, decisions and action items, and every point shows the line it came from.</p>
+                <ul class="uses-list">
+                  <li>Approve tasks, set an owner and a due date, and get a reminder</li>
+                  <li>Press <kbd>⌘K</kbd> to ask a question across all your meetings</li>
+                  <li>Export clean Markdown to share</li>
+                </ul>
+              </div>
+              <div class="mac-window uses-sample">
+                <p class="label-h">Sample notes · Weekly planning</p>
+                <div class="nt"><p class="label-h">Decisions</p><p>Ship the new onboarding on the 16th.</p></div>
+                <div class="nt"><p class="label-h">Action items</p><p>Sam: share the hiring plan by Thursday<br>Alex: book the launch review for Monday</p></div>
+              </div>
+            </div>
+            <div class="uses-panel" id="use-study" role="tabpanel" aria-labelledby="use-tab-study" tabindex="-1">
+              <div class="uses-copy">
+                <h3>Online classes and study groups</h3>
+                <p>Listen instead of typing. Every line has its speaker and time, so you can find the part you missed and play the audio from that line.</p>
+                <ul class="uses-list">
+                  <li>Search every session for any word anyone said</li>
+                  <li>A summary and open questions to review later</li>
+                  <li>Export clean Markdown for your notes</li>
+                </ul>
+              </div>
+              <div class="mac-window uses-sample">
+                <p class="label-h">Sample notes · Biology study group</p>
+                <div class="nt"><p class="label-h">Summary</p><p>Went through cell respiration and each step of the Krebs cycle.</p></div>
+                <div class="nt"><p class="label-h">Open questions</p><p>Where exactly does the electron transport chain happen?</p></div>
+              </div>
+            </div>
+            <div class="uses-panel" id="use-interview" role="tabpanel" aria-labelledby="use-tab-interview" tabindex="-1">
+              <div class="uses-copy">
+                <h3>Interviews and research calls</h3>
+                <p>Give the person you are talking to your full attention. No bot joins the call, so the conversation stays natural. Afterwards, jump to any answer and play it back.</p>
+                <ul class="uses-list">
+                  <li>Your microphone and the meeting’s audio on two separate tracks</li>
+                  <li>Rename speakers and correct any word</li>
+                  <li>Every note shows the line it came from</li>
+                </ul>
+              </div>
+              <div class="mac-window uses-sample">
+                <p class="label-h">Sample notes · User interview</p>
+                <div class="nt"><p class="label-h">Summary</p><p>Riley’s team plans each sprint in a shared doc and loses decisions after the call.</p></div>
+                <div class="nt"><p class="label-h">Open questions</p><p>Would a weekly digest help the rest of the team?</p></div>
+              </div>
+            </div>
+            <div class="uses-panel" id="use-client" role="tabpanel" aria-labelledby="use-tab-client" tabindex="-1">
+              <div class="uses-copy">
+                <h3>Client and confidential calls</h3>
+                <p>Built for people who cannot send their meetings to someone else’s server. Transcription runs on your Mac, and there is no MeetQyl account.</p>
+                <ul class="uses-list">
+                  <li>Your audio is never uploaded</li>
+                  <li>Decisions and risks, drafted on your Mac</li>
+                  <li>Cloud AI stays off unless you set it up with your own account</li>
+                </ul>
+              </div>
+              <div class="mac-window uses-sample">
+                <p class="label-h">Sample notes · Client kickoff</p>
+                <div class="nt"><p class="label-h">Decisions</p><p>Phase one covers the website only.</p></div>
+                <div class="nt"><p class="label-h">Risks</p><p>Content from the client may arrive late.</p></div>
+              </div>
+            </div>
+          </div>
+          <p class="demo-note uses-note">Tell the people in the meeting that you are recording: laws differ by place. Transcription is in English.</p>
+        </div>
       </div>
     </section>
 
@@ -178,6 +359,32 @@
           <span class="eyebrow">How it works</span>
           <h2 id="how-title">Three steps. <span class="gradient-text">No bot.</span></h2>
         </div>
+
+        <!-- No-bot demo: plays once when seen (about 5 s), then holds. data-s="3" is the finished state. -->
+        <figure class="nb reveal" id="nobot-demo" data-s="3" aria-labelledby="nobot-cap">
+          <figcaption id="nobot-cap" class="visually-hidden">Animated sample: a video call with four people. A bot notetaker tile asks to join, is marked not needed and fades, while MeetQyl keeps recording the microphone and the meeting audio on the Mac.</figcaption>
+          <div class="nb-stage" aria-hidden="true">
+            <div class="nb-panel">
+              <p class="nb-h label-h">Video call <span>4 people</span></p>
+              <ul class="nb-grid">
+                <li><b>AL</b>Alex</li>
+                <li><b>SA</b>Sam</li>
+                <li><b>PR</b>Priya</li>
+                <li><b>YOU</b>You</li>
+                <li class="nb-bot"><b>BOT</b><span class="a">Notetaker bot asking to join</span><span class="b">Not needed</span></li>
+              </ul>
+              <p class="nb-foot">Nobody sees a recorder join.</p>
+            </div>
+            <div class="nb-panel nb-mac">
+              <p class="label-h">Your Mac</p>
+              <p class="chip"><span class="rec-dot"></span>MeetQyl <span class="nb-time">00:46</span></p>
+              <div class="track"><span>Mic</span><span class="wave"></span></div>
+              <div class="track"><span>Meeting audio</span><span class="wave"></span></div>
+            </div>
+          </div>
+          <div class="demo-ctl"><button type="button" class="btn btn-secondary btn-small demo-replay">Replay</button></div>
+        </figure>
+        <div class="steps-track" aria-hidden="true"><i></i></div>
         <ol class="steps">
           <li class="card step reveal">
             <span class="step-number" aria-hidden="true"></span>
@@ -188,6 +395,11 @@
             <span class="step-number" aria-hidden="true"></span>
             <h3>Transcribe on your Mac</h3>
             <p>When you press Stop, the transcript is made on your Mac. The first time, MeetQyl asks you to confirm a one-time download of the speech model.</p>
+            <div class="dl" aria-hidden="true">
+              <span class="dl-ok">✓ You confirm first</span>
+              <span class="dl-bar"><i></i></span>
+              <span>Speech model, one-time download</span>
+            </div>
           </li>
           <li class="card step reveal reveal-delay-2">
             <span class="step-number" aria-hidden="true"></span>
@@ -226,6 +438,34 @@
               <div><h3>No accounts or tracking</h3><p>No ads, no analytics, no tracking.</p></div>
             </li>
           </ul>
+
+          <!-- Data-flow demo: everything stays inside the Mac outline; the cloud path is off by default and carries text only. -->
+          <div class="flow" id="flow-demo" role="group" aria-labelledby="flow-title">
+            <p class="flow-title" id="flow-title">Where your meeting goes <span class="status-label">Sample</span></p>
+            <div class="fl-stage">
+              <div class="fl-mac">
+                <p class="label-h">Your Mac</p>
+                <ol class="fl-path">
+                  <li class="fl-node">Audio<small>Mic and meeting. Never uploaded.</small></li>
+                  <li class="fl-arrow" aria-hidden="true"><i></i></li>
+                  <li class="fl-node">Transcript<small>Made on your Mac</small></li>
+                  <li class="fl-arrow" aria-hidden="true"><i></i></li>
+                  <li class="fl-node">Notes<small>Kept on your Mac</small></li>
+                </ol>
+                <p class="fl-model">Speech model: downloaded once, after you confirm. No recording or transcript is sent.</p>
+              </div>
+              <div class="fl-link" aria-hidden="true"><span class="fl-line"><i></i></span><small>Off</small></div>
+              <div class="fl-cloud">Cloud AI<small>Your own account. Optional.</small></div>
+            </div>
+            <div class="fl-ctl js-only">
+              <button type="button" class="btn btn-secondary btn-small fl-switch" role="switch" aria-checked="false">Cloud AI <span class="fl-state" aria-hidden="true">Off</span></button>
+              <button type="button" class="btn btn-secondary btn-small fl-send" disabled>Send meeting text</button>
+            </div>
+            <div class="fl-logbox">
+              <p class="label-h" id="fl-log-h">Activity log</p>
+              <ol class="fl-log" aria-live="polite" aria-labelledby="fl-log-h"><li>Nothing sent. Cloud AI is off.</li></ol>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -338,5 +578,15 @@
       </div>
     </div>
   </footer>
+
+  <!-- Floating recorder demo: opened with ⌥⌘R (Alt+Ctrl+R elsewhere) or the hero button. It records nothing. -->
+  <div class="rec-pill" id="rec-pill" role="group" aria-label="Floating recorder demo" aria-describedby="rec-pill-help" tabindex="0" hidden>
+    <span class="rec-dot" aria-hidden="true"></span>
+    <span class="rp-txt"><b class="rp-label">Recording</b> <span class="rp-time" aria-hidden="true">00:00</span><small>Demo only. Nothing is recorded.</small></span>
+    <span class="wave" aria-hidden="true"></span>
+    <button type="button" class="rp-btn rp-pause" aria-label="Pause the demo recorder"></button>
+    <button type="button" class="rp-btn rp-stop" aria-label="Stop the demo recorder"></button>
+    <span class="visually-hidden" id="rec-pill-help">Drag it, or use the arrow keys to move it. Press Escape to stop it.</span>
+  </div>
 </body>
 </html>
