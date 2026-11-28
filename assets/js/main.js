@@ -1,4 +1,5 @@
-/* MeetQyl site: mobile navigation and scroll reveal. No tracking, no network requests. */
+/* MeetQyl site: mobile navigation, theme switch and scroll reveal.
+   No tracking, no network requests. The theme choice is kept only in this browser (localStorage). */
 (function () {
   "use strict";
 
@@ -37,6 +38,42 @@
     if (wide.addEventListener) wide.addEventListener("change", onWide);
     else if (wide.addListener) wide.addListener(onWide);
   }
+
+  /* ---------- Theme switch: light or dark ----------
+     Every element with a prefers-color-scheme media query (the light stylesheet, theme-color metas,
+     app-icon <source>s) is switched to "all" or "not all", and the original query is kept in data-media. */
+  var themeBtn = document.querySelector(".theme-toggle");
+  var systemLight = window.matchMedia("(prefers-color-scheme: light)");
+
+  function currentTheme() {
+    return root.getAttribute("data-theme") || (systemLight.matches ? "light" : "dark");
+  }
+  function labelTheme() {
+    if (themeBtn) themeBtn.setAttribute("aria-label", currentTheme() === "light" ? "Switch to dark mode" : "Switch to light mode");
+  }
+  function applyTheme(t) {
+    root.setAttribute("data-theme", t);
+    var els = document.querySelectorAll('[media*="prefers-color-scheme"], [data-media]');
+    for (var i = 0; i < els.length; i++) {
+      var m = els[i].getAttribute("data-media") || els[i].getAttribute("media");
+      els[i].setAttribute("data-media", m);
+      els[i].setAttribute("media", m.indexOf(t) > 0 ? "all" : "not all");
+    }
+    labelTheme();
+  }
+
+  /* The head script already switched the stylesheet; this also catches the icons in the body. */
+  if (root.getAttribute("data-theme")) applyTheme(root.getAttribute("data-theme"));
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      var t = currentTheme() === "light" ? "dark" : "light";
+      applyTheme(t);
+      try { localStorage.setItem("theme", t); } catch (e) { /* private mode: the switch still works for this page */ }
+    });
+  }
+  if (systemLight.addEventListener) systemLight.addEventListener("change", labelTheme);
+  else if (systemLight.addListener) systemLight.addListener(labelTheme);
+  labelTheme();
 
   /* ---------- Scroll reveal (off with reduced motion) ---------- */
   var items = document.querySelectorAll(".reveal");

@@ -65,36 +65,39 @@
     onView(root, function (visible) { seen = visible; sync(); });
   }
 
-  /* Waveform bars, drawn once. Heights and delays vary per bar so the tracks look like speech. */
-  $$(".wave").forEach(function (wave, k) {
-    for (var i = 0; i < 24; i++) {
-      var bar = doc.createElement("i");
-      bar.style.setProperty("--h", (0.3 + 0.7 * Math.abs(Math.sin(i * 1.7 + k * 2.3))).toFixed(2));
-      bar.style.setProperty("--d", -((i * 137 + k * 211) % 800) + "ms");
-      wave.appendChild(bar);
+  /* Audio level bars, like a voice recorder: thin bars whose heights follow a speech-like envelope.
+     Each bar moves at its own speed and offset, so the meter never looks like it repeats. */
+  $$(".wave").forEach(function (w, k) {
+    var n = +w.dataset.bars || 44, html = "", i, h;
+    for (i = 0; i < n; i++) {
+      h = 0.2 + 0.8 * Math.abs(Math.sin(i * 0.45 + k * 1.7)) * (0.55 + 0.45 * Math.sin(i * 0.31 + k * 3.1));
+      html += '<i style="--h:' + h.toFixed(2) + ";--t:" + (0.45 + ((i * 37 + k * 11) % 50) / 100).toFixed(2) + "s;--d:-" + ((i * 137 + k * 211) % 900) + 'ms"></i>';
     }
+    w.innerHTML = html;
   });
 
-  /* ---------- 1. Hero: call alert → overlay records, pauses, resumes, stops → transcript → notes → source link ---------- */
+  /* ---------- 1. Hero: live call → alert → overlay records, pauses, resumes, stops → transcribed → notes → source link ---------- */
   var hero = $("#hero-demo");
   if (hero) {
     var stage = $(".hd-stage", hero), win = $(".hd", hero), status = $(".hd-status", hero);
     var alertBox = $(".hd-alert", hero), hPill = $(".rec-pill", hero), hLabel = $(".rp-label", hPill), hTime = $(".rp-time", hPill);
-    var cursor = $(".hd-cursor", hero), heroParts = $$("[data-at]", hero), heroLinks = $$(".lk", hero);
-    var recording = false, recMs = 0, lastT = 0, shownSec = -1;
+    var cursor = $(".hd-cursor", hero), heroParts = $$("[data-at]", hero), heroLinks = $$(".lk", hero), tiles = $$(".hd-grid li", hero);
+    var recording = false, recMs = 0, lastT = 0, shownSec = -1, talker = -1;
 
     var show = function (n) { heroParts.forEach(function (el) { el.classList.toggle("on", +el.dataset.at <= n); }); };
     var link = function (on) { heroLinks.forEach(function (el) { el.classList.toggle("link", on); }); };
     var step = function (n) { return function () { show(n); }; };
-    var phase = function (s, text) { win.dataset.s = s; if (text) status.textContent = text; };
-    var rec = function (on) {
-      recording = on;
-      win.classList.toggle("rec", on);
-      hPill.classList.toggle("rec", on);
-      win.classList.toggle("paused", win.dataset.s === "paused");
-      hPill.classList.toggle("paused", win.dataset.s === "paused");
+    var talk = function (i) { talker = i; tiles.forEach(function (t, k) { t.classList.toggle("talk", k === i); }); };
+    var phase = function (s, text) {
+      win.dataset.s = s;
+      win.classList.toggle("call", /idle|rec|paused/.test(s));
+      win.classList.toggle("tx", s === "tx");
+      if (text) status.textContent = text;
+      win.classList.toggle("paused", s === "paused");
+      hPill.classList.toggle("paused", s === "paused");
     };
-    /* Moves the pointer onto an element (reads layout once per move), then "clicks" it. */
+    var rec = function (on) { recording = on; win.classList.toggle("rec", on); hPill.classList.toggle("rec", on); if (!on) talk(-1); };
+    /* Moves the pointer onto an element (reads layout once per move); press() "clicks" it. */
     var aim = function (sel) {
       var el = $(sel, hero), s = stage.getBoundingClientRect(), r = el.getBoundingClientRect();
       cursor.classList.add("on");
@@ -105,75 +108,52 @@
       el.classList.add("press");
       setTimeout(function () { el.classList.toggle("press", false); }, 180);
     };
+    var toggleShow = function (el, on) { el.classList.toggle("show", on); };
     var reset = function () {
-      phase("idle", "Waiting for a call");
+      phase("idle", "Call in progress");
       rec(false); recMs = 0; shownSec = -1;
-      show(0); link(false);
-      alertBox.classList.toggle("show", false);
-      hPill.classList.toggle("show", false);
-      hPill.classList.toggle("paused", false);
+      show(0); link(false); talk(1);
+      toggleShow(alertBox, false); toggleShow(hPill, false);
       hLabel.textContent = "Recording"; hTime.textContent = "00:00";
       cursor.classList.toggle("on", false);
       cursor.style.transform = "translate(" + Math.round(stage.offsetWidth * 0.8) + "px," + Math.round(stage.offsetHeight * 0.85) + "px)";
     };
-    var finished = function () { phase("done", "Notes drafted on your Mac"); show(99); link(true); };
-    var hide = function (el) { return function () { el.classList.toggle("show", false); }; };
+    var finished = function () { phase("done", "Notes drafted on your Mac"); show(99); link(true); talk(-1); };
 
     var heroTl = Timeline([
       [0, reset],
-      [600, function () { alertBox.classList.add("show"); }],
-      [1500, function () { aim(".hd-yes"); }],
-      [2300, function () { press(".hd-yes"); }],
-      [2600, function () { hide(alertBox)(); hPill.classList.add("show"); phase("rec"); rec(true); }],
-      [3900, function () { aim(".rp-pause"); }],
-      [4600, function () { press(".rp-pause"); phase("paused", "Paused"); rec(false); hLabel.textContent = "Paused"; }],
+      [500, function () { toggleShow(alertBox, true); }],
+      [1300, function () { aim(".hd-yes"); }],
+      [2100, function () { press(".hd-yes"); }],
+      [2400, function () { toggleShow(alertBox, false); toggleShow(hPill, true); phase("rec", "Recording"); rec(true); }],
+      [4000, function () { aim(".rp-pause"); }],
+      [4700, function () { press(".rp-pause"); phase("paused", "Paused"); rec(false); hLabel.textContent = "Paused"; }],
       [5900, function () { press(".rp-pause"); phase("rec"); rec(true); hLabel.textContent = "Recording"; }],
       [6700, function () { aim(".rp-stop"); }],
       [7400, function () { press(".rp-stop"); phase("tx", "Transcribing on your Mac…"); rec(false); hLabel.textContent = "Saved"; }],
-      [8000, function () { hide(hPill)(); cursor.classList.toggle("on", false); }],
-      [8500, step(1)], [8900, step(2)], [9300, step(3)], [9700, step(4)],
-      [10400, function () { phase("done", "Notes drafted on your Mac"); show(5); }],
-      [10900, step(6)], [11400, step(7)],
-      [12100, function () { aim(".src"); }],
-      [12800, function () { press(".src"); link(true); }],
-      [13600, function () { cursor.classList.toggle("on", false); }]
-    ], 17000, true, function (t) {
-      /* Recording time only runs while recording, so a pause visibly stops the clock. */
+      [7900, function () { toggleShow(hPill, false); cursor.classList.toggle("on", false); }],
+      [9000, function () { phase("done", "Notes drafted on your Mac"); }],
+      [9100, step(1)], [9350, step(2)], [9600, step(3)], [9850, step(4)],
+      [10200, step(5)], [10500, step(6)], [10800, step(7)],
+      [11400, function () { aim(".src"); }],
+      [12100, function () { press(".src"); link(true); }],
+      [12900, function () { cursor.classList.toggle("on", false); }]
+    ], 16000, true, function (t) {
+      /* Recording time runs only while recording, so a pause visibly stops the clock and the speakers. */
       var dt = t - lastT;
       lastT = t;
       if (recording && dt > 0) recMs += dt;
-      var sec = Math.floor(recMs / 1000);
+      var sec = Math.floor(recMs / 1000), who = Math.floor(recMs / 1300) % 4;
       if (recording && sec !== shownSec) {
         shownSec = sec;
         hTime.textContent = clock(sec);
         status.textContent = "Recording " + clock(sec);
       }
+      if (recording && who !== talker) talk(who);
     });
 
     if (reduce) finished(); else reset();
     autoplay(hero, heroTl, reduce);
-  }
-
-  /* ---------- 2. No bot: a bot tile is not needed while MeetQyl records on the Mac. Plays once (~5 s). ---------- */
-  var nb = $("#nobot-demo");
-  if (nb) {
-    var nbTime = $(".nb-time", nb), nbSec = -1;
-    var nbSet = function (s) { nb.dataset.s = s; };
-    var nbTl = Timeline([
-        [0, function () { nbSet(0); nb.classList.add("rec"); nb.classList.remove("is-end"); }],
-        [900, function () { nbSet(1); }],
-        [2400, function () { nbSet(2); }],
-        [3400, function () { nbSet(3); }],
-        [5400, function () { nb.classList.add("is-end"); }]
-      ], 5400, false, function (t) {
-        var s = 42 + Math.floor(t / 1000);
-        if (s !== nbSec) { nbSec = s; nbTime.textContent = clock(s); }
-      });
-    if (!reduce) {
-      nbSet(0); nb.classList.add("rec");
-      autoplay(nb, nbTl);
-    }
-    $(".demo-replay", nb).addEventListener("click", function () { nbTl.reset(); nbTl.play(); });
   }
 
   /* ---------- 3. Search: type or pick a word; matching lines are marked across 4 sample meetings ---------- */
@@ -233,7 +213,6 @@
   var fl = $("#flow-demo");
   if (fl) {
     var flSwitch = $(".fl-switch", fl), flSend = $(".fl-send", fl), flLog = $(".fl-log", fl), flDot = $(".fl-line i", fl), flState = $(".fl-state", fl), flLinkLabel = $(".fl-link small", fl), flSent = 0;
-    if (!reduce) onView(fl, function (v) { if (v) fl.classList.add("in"); }, 0.4);
 
     flSwitch.addEventListener("click", function () {
       var on = flSwitch.getAttribute("aria-checked") !== "true";
@@ -257,30 +236,41 @@
     });
   }
 
-  /* ---------- 5. How it works: steps light up 1 → 2 → 3 as they scroll into view ---------- */
-  var stepEls = $$(".steps .step"), stepFill = $(".steps-track i");
-  if (stepEls.length) {
-    var target = 0, lit = 0, stepTimer = 0;
-    var light = function (n) {
-      lit = n;
-      stepEls.forEach(function (el, k) { el.classList.toggle("lit", k < n); });
-      if (stepFill) stepFill.style.setProperty("--p", n / stepEls.length);
+  /* ---------- 5. How it works: each card plays its own sample in turn (about 9 s), then holds; Replay runs it again ---------- */
+  var hw = $("#steps-demo");
+  if (hw) {
+    var cards = $$(".step", hw), svs = cards.map(function (c) { return $(".sv", c); }), stepFill = $(".steps-track i", hw);
+    var part = function (k, n) { $$("[data-at]", svs[k]).forEach(function (el) { el.classList.toggle("on", +el.dataset.at <= n); }); };
+    var lightUp = function (n) {
+      cards.forEach(function (c, k) { c.classList.toggle("lit", k < n); c.classList.toggle("now", k === n - 1); });
+      stepFill.style.setProperty("--p", n / cards.length);
     };
-    var advance = function () {
-      stepTimer = 0;
-      if (lit < target) { light(lit + 1); stepTimer = setTimeout(advance, 700); }
+    var svState = function (k, cls, on) { svs[k].classList.toggle(cls, on); };
+    var stepsReset = function () {
+      lightUp(0);
+      cards.forEach(function (c, k) { part(k, 0); svState(k, "done", false); svState(k, "rec", false); });
     };
-    if (reduce || !("IntersectionObserver" in window)) {
-      light(stepEls.length);
-    } else {
-      var stepIo = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { target = Math.max(target, stepEls.indexOf(e.target) + 1); stepIo.unobserve(e.target); }
-        });
-        if (!stepTimer) advance();
-      }, { threshold: 0.6 });
-      stepEls.forEach(function (el) { stepIo.observe(el); });
-    }
+    var stepsEnd = function () {
+      lightUp(cards.length); cards[2].classList.toggle("now", false);
+      cards.forEach(function (c, k) { part(k, 9); svState(k, "done", true); });
+    };
+    var stepsTl = Timeline([
+      [0, stepsReset],
+      [300, function () { lightUp(1); part(0, 1); }],
+      [800, function () { $(".sv-key", hw).classList.add("press"); }],
+      [1000, function () { $(".sv-key", hw).classList.toggle("press", false); part(0, 2); svState(0, "rec", true); }],
+      [2300, function () { part(0, 3); svState(0, "done", true); }],
+      [3300, function () { svState(0, "rec", false); lightUp(2); part(1, 1); }],
+      [3900, function () { part(1, 2); }],
+      [5300, function () { part(1, 3); }], [5600, function () { part(1, 4); }],
+      [6500, function () { lightUp(3); part(2, 1); }], [6900, function () { part(2, 2); }],
+      [7700, function () { svState(2, "done", true); part(2, 3); }],
+      [8900, function () { cards[2].classList.toggle("now", false); }]
+    ], 8900, false);
+
+    if (reduce) stepsEnd(); else stepsReset();
+    if (!reduce) autoplay(hw, stepsTl);
+    $(".demo-replay", hw).addEventListener("click", function () { stepsTl.reset(); stepsTl.play(); });
   }
 
   /* ---------- 6. Floating recorder: ⌥⌘R (Alt+Ctrl+R elsewhere) or the hero button toggles a draggable pill ---------- */
