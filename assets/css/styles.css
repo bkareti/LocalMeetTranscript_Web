@@ -1003,3 +1003,37 @@ html:not(.js) .js-only, html:not(.js) .demo-ctl .btn { display: none; }
   .btn:hover, .card:hover { transform: none; }
   /* Demos start on their finished state (set by demos.js); Play and Replay run them only on request. */
 }
+
+/* ---------- Nav sizing and step alignment ---------- */
+
+/* On the desktop bar the CTA is a quiet pill: link-sized text, a soft accent tint instead of a
+   solid fill, and the same height as the theme switch. The phone menu keeps its larger,
+   touch-friendly button. */
+@media (min-width: 861px) {
+  .nav-links a.btn-primary {
+    height: 30px;
+    min-height: 0;
+    padding: 0 var(--space-3);
+    font-size: 14px;
+    font-weight: 600;
+    background: var(--color-accent-soft);
+    border-color: var(--color-accent-border);
+    box-shadow: none;
+  }
+  .nav-links a.btn-primary,
+  .nav-links a.btn-primary:hover { color: var(--color-text); }
+  .nav-links a.btn-primary:hover { background: var(--color-surface-hover); transform: none; }
+  .theme-toggle { width: 30px; height: 30px; border-radius: var(--radius-pill); }
+  .theme-toggle svg { width: 14px; height: 14px; }
+}
+
+/* Each step shares the same rows (visual, number, title, text), so 1, 2 and 3 line up
+   even when one visual is taller. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 861px) {
+    .steps { grid-template-rows: auto auto auto 1fr; }
+    .step { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+    .step .sv { margin-bottom: 0; }
+    .step .step-number { align-self: start; margin-top: var(--space-5); }
+  }
+}
