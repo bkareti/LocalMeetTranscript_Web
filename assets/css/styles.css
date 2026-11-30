@@ -482,6 +482,13 @@ figcaption {
 }
 .icon-tile svg { width: 24px; height: 24px; }
 
+/* ---------- Storage ---------- */
+
+.storage-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); margin: var(--space-5) 0 0; }
+.storage-split div { padding: var(--space-5) var(--space-6); border: 1px dashed var(--color-border); border-radius: var(--radius-xl); }
+.storage-split dt { font-weight: 700; margin-bottom: var(--space-1); }
+.storage-split dd { margin: 0; color: var(--color-text-secondary); font-size: var(--font-size-sm); }
+
 /* ---------- Showcase (text + screenshot) ---------- */
 
 .showcase {
@@ -784,6 +791,10 @@ kbd {
   .hero-actions .btn { width: 100%; }
 }
 
+/* Three storage cards stay in one row on tablets, then stack. */
+@media (max-width: 1024px) { .storage-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .storage-grid, .storage-split { grid-template-columns: minmax(0, 1fr); } }
+
 /* ---------- Product demos (see assets/js/demos.js) ---------- */
 
 html:not(.js) .js-only, html:not(.js) .demo-ctl .btn { display: none; }
@@ -887,7 +898,7 @@ html:not(.js) .js-only, html:not(.js) .demo-ctl .btn { display: none; }
 .sd-m ul { display: grid; font-size: var(--font-size-sm); }
 .sd.q .sd-m.miss, .sd.q .sd-m:not(.miss) .line:not(.hit) { opacity: 0.4; }
 .sd mark { background: var(--color-accent-soft); color: var(--color-text); box-shadow: inset 0 -2px var(--color-accent); }
-.sd .demo-note, .uses-note { margin-top: var(--space-5); }
+.sd .demo-note, .uses-note, .storage-note { margin-top: var(--space-5); }
 
 .flow { grid-column: 1 / -1; padding-top: var(--space-6); border-top: 1px solid var(--color-border-soft); }
 .flow-title, .fl-ctl { flex-wrap: wrap; gap: var(--space-3); font-weight: 700; }
@@ -914,6 +925,10 @@ html:not(.js) .js-only, html:not(.js) .demo-ctl .btn { display: none; }
   .fl-path { flex-direction: column; align-items: stretch; }
   .fl-arrow { flex-basis: auto; align-self: center; width: 24px; margin-block: 6px; transform: rotate(90deg); }
 }
+
+.fl-folder { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border: 1px dashed var(--color-border); border-radius: var(--radius-md); font-size: var(--font-size-sm); }
+.fl-folder svg { flex: none; width: 24px; height: 24px; color: var(--color-accent); }
+.fl-folder small { display: block; font-size: var(--font-size-xs); color: var(--color-text-muted); }
 
 /* How it works */
 .steps-track { height: 3px; margin-bottom: var(--space-5); overflow: hidden; background: var(--color-border-soft); }
