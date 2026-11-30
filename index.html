@@ -88,6 +88,7 @@
         <div class="hero-copy">
           <span class="eyebrow">Private AI meeting notes</span>
           <h1 id="hero-title">Talk. Capture. <span class="gradient-text">Act.</span></h1>
+          <p class="hero-sub">Any meeting app. No bot. Your data.</p>
           <p class="lede">Be in the meeting, not in your notes. MeetQyl captures the call with no bot joining, transcribes it on your Mac, and drafts the summary, decisions and tasks, each linked to the moment it was said.</p>
           <!-- When the app is live, replace "Join early access" (here and in #download) with the Mac App Store link. -->
           <div class="hero-actions">
@@ -291,7 +292,7 @@
       </div>
     </section>
 
-    <!-- Who it's for: tabs with JS; without JS all four panels show one after another. Sample notes are made up. -->
+    <!-- Who it's for: tabs with JS; without JS all five panels show one after another. Sample notes are made up. -->
     <section class="section" id="use-cases" aria-labelledby="uses-title">
       <div class="container">
         <div class="section-head reveal">
@@ -304,7 +305,8 @@
             <button type="button" role="tab" class="btn btn-secondary" id="use-tab-work" aria-controls="use-work" aria-selected="true">Employees</button>
             <button type="button" role="tab" class="btn btn-secondary" id="use-tab-study" aria-controls="use-study" aria-selected="false" tabindex="-1">Students</button>
             <button type="button" role="tab" class="btn btn-secondary" id="use-tab-interview" aria-controls="use-interview" aria-selected="false" tabindex="-1">Interviews</button>
-            <button type="button" role="tab" class="btn btn-secondary" id="use-tab-client" aria-controls="use-client" aria-selected="false" tabindex="-1">Client calls</button>
+            <button type="button" role="tab" class="btn btn-secondary" id="use-tab-client" aria-controls="use-client" aria-selected="false" tabindex="-1">Consultants &amp; account teams</button>
+            <button type="button" role="tab" class="btn btn-secondary" id="use-tab-legal" aria-controls="use-legal" aria-selected="false" tabindex="-1">Legal &amp; finance</button>
           </div>
           <div class="uses-panels">
             <div class="uses-panel on" id="use-work" role="tabpanel" aria-labelledby="use-tab-work" tabindex="0">
@@ -357,18 +359,36 @@
             </div>
             <div class="uses-panel" id="use-client" role="tabpanel" aria-labelledby="use-tab-client" tabindex="-1">
               <div class="uses-copy">
-                <h3>Client and confidential calls</h3>
-                <p>Built for people who cannot send their meetings to someone else’s server. Transcription runs on your Mac, and there is no MeetQyl account.</p>
+                <h3>Client calls and account reviews</h3>
+                <p>Keep track of what each side promised. Suggested tasks arrive with the quote they came from, so you can check it before you follow up.</p>
                 <ul class="uses-list">
-                  <li>MeetQyl never uploads your audio</li>
-                  <li>Decisions and risks, drafted on your Mac</li>
-                  <li>Cloud AI stays off unless you set it up with your own account</li>
+                  <li>An owner and a due date, suggested when they are said</li>
+                  <li>Press <kbd>⌘K</kbd> to ask what was agreed across your meetings</li>
+                  <li>Decisions and risks, drafted for you to review</li>
                 </ul>
               </div>
               <div class="mac-window uses-sample">
                 <p class="label-h">Sample notes · Client kickoff</p>
                 <div class="nt"><p class="label-h">Decisions</p><p>Phase one covers the website only.</p></div>
                 <div class="nt"><p class="label-h">Risks</p><p>Content from the client may arrive late.</p></div>
+                <div class="nt"><p class="label-h">Action items</p><p>Jordan: send the project timeline by Wednesday</p></div>
+              </div>
+            </div>
+            <div class="uses-panel" id="use-legal" role="tabpanel" aria-labelledby="use-tab-legal" tabindex="-1">
+              <div class="uses-copy">
+                <h3>Confidential client meetings</h3>
+                <p>For meetings you do not want on someone else’s server. Transcription runs on your Mac, and there is no MeetQyl account.</p>
+                <ul class="uses-list">
+                  <li>MeetQyl never uploads your audio</li>
+                  <li>Cloud AI stays off unless you set it up with your own account</li>
+                  <li>Go back to the line behind a decision or task</li>
+                </ul>
+                <p>Check your organisation’s rules on recording and keeping client information.</p>
+              </div>
+              <div class="mac-window uses-sample">
+                <p class="label-h">Sample notes · New client meeting</p>
+                <div class="nt"><p class="label-h">Action items</p><p>Priya: send the draft engagement letter by Friday</p></div>
+                <div class="nt"><p class="label-h">Open questions</p><p>Which documents does the client still need to send?</p></div>
               </div>
             </div>
           </div>
@@ -381,9 +401,10 @@
     <section class="section" aria-labelledby="tasks-title">
       <div class="container showcase">
         <div class="showcase-copy reveal">
-          <span class="eyebrow">Action items</span>
-          <h2 id="tasks-title">Turn talk into <span class="gradient-text">tasks.</span></h2>
-          <p>Each suggestion arrives with the quote it came from. Approve it, give it an owner and a due date, and move it from To Do to Done.</p>
+          <span class="eyebrow">Commitments</span>
+          <h2 id="tasks-title">Know what was <span class="gradient-text">promised.</span></h2>
+          <p>See what was promised, who owns it, when it’s due and the line where it was said.</p>
+          <p>MeetQyl suggests an owner and a due date when they are said. Check them, approve the task, and move it from To Do to Done.</p>
         </div>
         <figure class="fade-wrap reveal reveal-delay-1">
           <div class="mac-window fade-bottom">
