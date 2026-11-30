@@ -110,6 +110,10 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/></svg>
               No account
             </li>
+            <li class="chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+              Your choice of folder
+            </li>
           </ul>
         </div>
 
@@ -471,7 +475,7 @@
             </li>
           </ul>
 
-          <!-- Data-flow demo: everything stays inside the Mac outline; the cloud path is off by default and carries text only. -->
+          <!-- Data-flow demo: processing stays inside the Mac outline; the cloud AI path is off by default and carries text only; the chosen folder is optional. -->
           <div class="flow" id="flow-demo" role="group" aria-labelledby="flow-title">
             <p class="flow-title" id="flow-title">Where your meeting goes <span class="status-label">Sample</span></p>
             <div class="fl-stage">
@@ -489,6 +493,10 @@
               <div class="fl-link" aria-hidden="true"><span class="fl-line"><i></i></span><small>Off</small></div>
               <div class="fl-cloud">Cloud AI<small>Your own account. Optional.</small></div>
             </div>
+            <div class="fl-folder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+              <p><b>Your folder (optional)</b><small>Gets your audio and transcript files. If a service syncs it, that service may upload them.</small></p>
+            </div>
             <div class="fl-ctl js-only">
               <button type="button" class="btn btn-secondary btn-small fl-switch" role="switch" aria-checked="false">Cloud AI <span class="fl-state" aria-hidden="true">Off</span></button>
               <button type="button" class="btn btn-secondary btn-small fl-send" disabled>Send meeting text</button>
@@ -499,6 +507,47 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Storage: one folder for all meetings; the meeting library stays in the app. Keep in step with privacy.html and support.html. -->
+    <section class="section" id="storage" aria-labelledby="storage-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Storage</span>
+          <h2 id="storage-title">Your files. <span class="gradient-text">Your folder.</span></h2>
+          <p>Choose where MeetQyl saves your recordings and transcript files. Pick one folder for all meetings, and change it any time in Settings.</p>
+        </div>
+
+        <ul class="feature-grid storage-grid">
+          <li class="card reveal">
+            <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg></span>
+            <h3>On your Mac</h3>
+            <p>The default. Recordings stay in MeetQyl’s own folder until you choose another one.</p>
+          </li>
+          <li class="card reveal reveal-delay-1">
+            <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 13h18M7 15.5h.01"/></svg></span>
+            <h3>An external drive</h3>
+            <p>Keep large recordings on a drive you own. If it is not connected, MeetQyl won’t record somewhere else without telling you.</p>
+          </li>
+          <li class="card reveal reveal-delay-2">
+            <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4M4 4v4h4M4 13a8 8 0 0 0 14.5 4M20 20v-4h-4"/></svg></span>
+            <h3>A synced folder</h3>
+            <p>Choose a folder in iCloud Drive, OneDrive or Google Drive. That service may upload the files saved there, under its own terms.</p>
+          </li>
+        </ul>
+
+        <dl class="storage-split reveal">
+          <div>
+            <dt>Saved in the folder you choose</dt>
+            <dd>Audio, plus transcript files with the notes you typed and the meeting’s tasks.</dd>
+          </div>
+          <div>
+            <dt>Stays in MeetQyl</dt>
+            <dd>The meeting library, including drafted summaries and decisions.</dd>
+          </div>
+        </dl>
+        <p class="demo-note storage-note">By default, audio is removed 7 days after a meeting once its transcript is ready; you can change this in Settings. Deleting a meeting also deletes its audio and transcript file; transcript files left in an earlier folder stay there. Product names are trademarks of their owners.</p>
       </div>
     </section>
 
@@ -536,6 +585,10 @@
           <details>
             <summary>Is my audio uploaded anywhere?</summary>
             <div class="answer"><p>MeetQyl never uploads it. Transcription runs on your Mac, and audio is never sent to a cloud AI provider. If you save recordings to a folder that another service syncs, such as a cloud drive, that service may upload them. If you choose to connect a cloud AI provider with your own account, MeetQyl sends meeting text to it only when you press Send, or after each transcription if you allowed automatic analysis for that provider.</p></div>
+          </details>
+          <details>
+            <summary>Can I choose where my meetings are saved?</summary>
+            <div class="answer"><p>You can choose where recordings and transcript files go. In Settings › Storage, pick one folder on your Mac, on an external drive or in a synced folder, such as iCloud Drive, OneDrive or Google Drive. The meeting library, including drafted summaries and decisions, stays in the app. If a service syncs your folder, it may upload the files saved there.</p></div>
           </details>
           <details>
             <summary>Do I need an account?</summary>
