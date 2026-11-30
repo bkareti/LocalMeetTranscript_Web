@@ -114,7 +114,7 @@
             <li><strong>Settings</strong> are stored on your Mac.</li>
             <li><strong>API keys and sign-ins</strong> for AI providers you connect are stored in your Mac's Keychain.</li>
             <li><strong>A list of what was sent to cloud AI</strong> is kept on your Mac and shown in each meeting's Activity tab.</li>
-            <li><strong>Remembered voices (optional).</strong> Remember voices is off by default. If you turn it on and choose to remember a speaker, MeetQyl keeps a numeric summary of how that person sounds, linked to the name you gave, on your Mac. In some places this counts as biometric data. Only remember the voices of people who agreed to it.</li>
+            <li><strong>Remembered voices (optional).</strong> Remember voices is off by default. If you turn it on and confirm you have the permission of the people concerned, MeetQyl keeps a voice profile for each person you choose: a numeric summary of how that person sounds, not a recording, linked to the name you gave. It is used only to suggest their name in later meetings. It stays on your Mac and is never exported, synced, sent to an AI provider or shown to other apps. In some places this counts as biometric data. Delete one or all in Settings › Speakers.</li>
           </ul>
         </section>
 
@@ -124,6 +124,7 @@
             <li><strong>Speech and speaker models.</strong> Before the first transcription, and when you choose another model or turn on speaker separation, MeetQyl asks you to confirm a download from Hugging Face (huggingface.co). Hugging Face receives an ordinary download request, which includes your IP address. No recording or transcript is sent. The models are data files stored on your Mac.</li>
             <li><strong>Cloud AI (optional, off by default).</strong> If you connect an AI provider (OpenAI, Anthropic, Google Gemini or Microsoft 365 Copilot) with your own account or key, MeetQyl sends meeting text to that provider when you press Send after seeing the text, or after each transcription, without a preview, only if you allowed automatic analysis for that provider. The text can include names, such as attendees from your calendar, and anything said in the meeting. Before sending, MeetQyl replaces some private details, such as email addresses, phone numbers and card or bank numbers; this is best effort. <strong>Audio is never sent.</strong> That provider's own terms and privacy policy apply, including how long it keeps the text.</li>
             <li><strong>Microsoft 365 sign-in (optional).</strong> Connecting Microsoft 365 Copilot opens your organisation's Microsoft sign-in page, which asks for the Microsoft Graph permissions that Microsoft requires. MeetQyl uses the sign-in only to send the text described above to Copilot.</li>
+            <li><strong>Subscription.</strong> Purchases are made and managed through Apple. We never see your payment details. MeetQyl only asks the App Store whether your trial or subscription is active.</li>
             <li><strong>Calendar (optional).</strong> If you turn on calendar suggestions, MeetQyl reads your calendar on your Mac to suggest names for your meetings. When suggestions are off, MeetQyl does not read your calendar. Calendar data is not sent anywhere on its own; a meeting's title or attendee names can be part of text you send to a cloud AI provider.</li>
             <li><strong>Call detection (optional).</strong> If you turn on automation, MeetQyl notices when a meeting app starts using the microphone. It only reads which app is using the microphone.</li>
             <li><strong>A synced storage folder (optional).</strong> If the folder you choose is synced by a service such as iCloud Drive, OneDrive or Google Drive, that service may upload the recordings and transcript copies saved there. MeetQyl itself does not upload them. That service's own terms and privacy policy apply.</li>
@@ -150,7 +151,7 @@
         <section id="choices" aria-labelledby="choices-title">
           <h2 id="choices-title">Your choices</h2>
           <ul>
-            <li>Delete a meeting in MeetQyl to remove its audio, transcript and notes. Transcript files left in an earlier storage folder stay there, and a service that synced them may keep its own copies.</li>
+            <li>Delete a meeting in MeetQyl to erase its audio, transcript, notes, speaker names and AI results from your Mac. Tasks from that meeting, including the quotes they came from, stay until you delete them. Transcript files left in an earlier storage folder stay there, and a service that synced them may keep its own copies.</li>
             <li>By default, MeetQyl removes a meeting's audio 7 days after the meeting once its transcript is ready. You can choose another period or Never in Settings, and keep the audio of a single meeting.</li>
             <li>Remove an AI provider's key or sign-in, or turn off automatic analysis, in Settings › AI.</li>
             <li>Delete one remembered voice or all of them in Settings › Speakers.</li>
