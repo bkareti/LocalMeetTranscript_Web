@@ -24,8 +24,8 @@ Open `index.html` directly, or serve the folder: `python3 -m http.server 8000`.
 
 - Progressive enhancement: `<html>` gets a `js` class from an inline script before the stylesheet applies, and `.reveal` elements only hide when `js` is set. Reveal is skipped under `prefers-reduced-motion`.
 - Accessibility is built in (skip link, `aria-*` on the nav toggle, `Escape` closes the menu). Keep it when editing markup.
-- The iPhone and iPad section is a teaser only: no link and no download. The same goes for the iPhone and iPad "coming soon" tiles next to the Mac App Store button.
-- The download CTA (`#download`) is the target of the "Get MeetQyl" nav button.
+- The iPhone and iPad section is a teaser only: no link and no download. The same goes for the "coming soon" text line under the early-access buttons.
+- The download CTA (`#download`) is the target of the "Join early access" nav button. Until the app is live, the hero and `#download` buttons are `mailto:support@meetqyl.com` links (no form, no third-party service); `privacy.html#email` says how those emails are used.
 - Privacy copy (no account, no tracking, on-device transcription, one-time speech-model download after confirmation) must stay consistent across `index.html`, `privacy.html` and `support.html`.
 
 ## Related skill
