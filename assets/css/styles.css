@@ -381,6 +381,12 @@ main { display: block; }
   line-height: var(--line-height-tight);
   font-weight: 800;
 }
+.hero-sub {
+  margin-top: calc(-1 * var(--space-2));
+  font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
 .hero .lede {
   max-width: 640px;
   color: var(--color-text-secondary);
