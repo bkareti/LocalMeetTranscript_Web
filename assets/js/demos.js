@@ -76,8 +76,8 @@
     w.innerHTML = html;
   });
 
-  /* ---------- 1. Hero: live call → alert → overlay records, pauses, resumes, stops → transcribed → notes → source link ---------- */
-  var hero = $("#hero-demo");
+  /* ---------- 1. Recording demo (Features): live call → alert → overlay records, pauses, resumes, stops → transcribed → notes → source link ---------- */
+  var hero = $("#call-demo");
   if (hero) {
     var stage = $(".hd-stage", hero), win = $(".hd", hero), status = $(".hd-status", hero);
     var alertBox = $(".hd-alert", hero), hPill = $(".rec-pill", hero), hLabel = $(".rp-label", hPill), hTime = $(".rp-time", hPill);
@@ -273,7 +273,7 @@
     $(".demo-replay", hw).addEventListener("click", function () { stepsTl.reset(); stepsTl.play(); });
   }
 
-  /* ---------- 6. Floating recorder: ⌥⌘R (Alt+Ctrl+R elsewhere) or the hero button toggles a draggable pill ---------- */
+  /* ---------- 6. Floating recorder: ⌥⌘R (Alt+Ctrl+R elsewhere) or the "Try the floating recorder" button toggles a draggable pill ---------- */
   var pill = $("#rec-pill"), tryBtn = $(".rec-try");
   if (pill) {
     var pLabel = $(".rp-label", pill), pTime = $(".rp-time", pill), pStop = $(".rp-stop", pill), pPause = $(".rp-pause", pill);

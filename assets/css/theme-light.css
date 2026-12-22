@@ -32,6 +32,7 @@ html[lang] {
   --color-window-glow: rgba(139, 92, 246, 0.22);
   --color-overlay: rgba(247, 247, 252, 0.97);
   --color-rec: #E11D48;
+  --color-late: #BE123C;
   --text-gradient: linear-gradient(90deg, #0E7490 0%, #1D4ED8 30%, #6D28D9 65%, #A21CAF 100%);
 }
 
