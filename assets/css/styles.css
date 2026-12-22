@@ -47,6 +47,7 @@
   --color-overlay: rgba(5, 10, 36, 0.96);
   --color-rec: #F43F5E;
   --color-on-rec: #FFFFFF;
+  --color-late: #FB7185;
 
   /* Typography */
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
@@ -383,6 +384,7 @@ main { display: block; }
 }
 .hero-sub {
   margin-top: calc(-1 * var(--space-2));
+  text-wrap: balance;
   font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -795,11 +797,13 @@ kbd {
   .card { padding: var(--space-5); }
   .spec-list li { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
   .hero-actions .btn { width: 100%; }
+  .hero .eyebrow { padding-inline: var(--space-3); font-size: 0.6875rem; letter-spacing: 0.08em; }
 }
 
-/* Three storage cards stay in one row on tablets, then stack. */
-@media (max-width: 1024px) { .storage-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 760px) { .storage-grid, .storage-split { grid-template-columns: minmax(0, 1fr); } }
+/* Four cards in a row on desktop; .feature-grid takes them to two, then one. */
+@media (min-width: 1025px) { .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .grid-4 .card { padding: var(--space-5); } }
+.commit-grid { margin-top: var(--space-7); }
+@media (max-width: 760px) { .storage-split { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Product demos (see assets/js/demos.js) ---------- */
 
@@ -882,6 +886,28 @@ html:not(.js) .js-only, html:not(.js) .demo-ctl .btn { display: none; }
 .rp-btn, .src, .sv-key { display: inline-block; transition: transform 150ms ease; }
 .press { transform: scale(0.88); }
 .src { margin-left: var(--space-1); font-size: var(--font-size-xs); color: var(--color-accent); white-space: nowrap; }
+
+.call-demo { max-width: 860px; margin: 0 auto var(--space-7); }
+
+/* Hero task list sample */
+.tb { text-align: left; font-size: var(--font-size-sm); }
+.tb ul { margin: 0; padding: 0; list-style: none; }
+.tb .tb-sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); padding: var(--space-4) var(--space-5) 0; }
+.tb-sum li { padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border-soft); border-radius: var(--radius-md); background: var(--color-surface); font-size: var(--font-size-xs); color: var(--color-text-muted); }
+.tb-sum b { display: block; font-size: var(--font-size-lg); line-height: var(--line-height-snug); color: var(--color-text); }
+.tb-list { display: grid; gap: var(--space-2); padding: var(--space-4) var(--space-5) var(--space-5); }
+.tb-list ul { display: grid; gap: var(--space-2); }
+.tb-list ul + .label-h { margin-top: var(--space-1); }
+.tb-row { display: flex; gap: var(--space-3); padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border-soft); border-radius: var(--radius-md); background: var(--color-surface); }
+.tb-row .sv-box { margin-top: 4px; font-size: 0.6875rem; line-height: 1; }
+.tb-row b { font-weight: 600; }
+.tb-row q { display: block; font-style: italic; color: var(--color-text-secondary); }
+.tb-row.new { border-color: var(--color-accent-border); background: var(--color-accent-soft); }
+.tb-row.done b { color: var(--color-text-muted); text-decoration: line-through; }
+.tb-meta { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); font-size: var(--font-size-xs); color: var(--color-text-muted); }
+.tb-src { color: var(--color-accent); }
+.late .tb-due, .tb-sum .late b { color: var(--color-late); font-weight: 600; }
+.hero-cap { margin-top: var(--space-3); }
 
 /* Works with */
 .works { display: grid; justify-items: center; gap: var(--space-3); margin-top: var(--space-7); text-align: center; }
@@ -995,7 +1021,7 @@ html:not(.js) .js-only, html:not(.js) .demo-ctl .btn { display: none; }
   .hd-body, .sd-res, .uses-panel { grid-template-columns: minmax(0, 1fr); }
   .hd-notes { border-left: 0; border-top: 1px solid var(--color-border-soft); }
 }
-@media (max-width: 600px) { .rec-pill .wave { display: none; } .hd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .tb .tb-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rec-pill .wave { display: none; } .hd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ---------- Reduced motion: every animation and transition off ---------- */
 
