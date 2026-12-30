@@ -24,8 +24,8 @@ Open `index.html` directly, or serve the folder: `python3 -m http.server 8000`.
 
 - Progressive enhancement: `<html>` gets a `js` class from an inline script before the stylesheet applies, and `.reveal` elements only hide when `js` is set. Reveal is skipped under `prefers-reduced-motion`.
 - Accessibility is built in (skip link, `aria-*` on the nav toggle, `Escape` closes the menu). Keep it when editing markup.
-- The iPhone and iPad section is a teaser only: no link and no download. The same goes for the "coming soon" text line under the early-access buttons.
-- The download CTA (`#download`) is the target of the "Request early access" nav button. Until the app is live, the hero and `#download` buttons are `mailto:support@meetqyl.com` links (no form, no third-party service); `privacy.html#email` says how those emails are used.
+- The iPhone and iPad section is a teaser only: no link and no download. The same goes for the "coming soon" text line under the download buttons.
+- The Mac app is live on the Mac App Store. The download CTA (`#download`) is the target of the "Download" nav button; the hero announcement, hero button, `#download` button and FAQ answer link to the App Store listing. The announcement animation plays once and is off under `prefers-reduced-motion`. `privacy.html#email` still covers emails sent to us, including the earlier early-access list.
 - Privacy copy (no account, no tracking, on-device transcription, one-time speech-model download after confirmation, and the storage folder: it holds audio and transcript files only, while the meeting library and drafted summaries stay in the app) must stay consistent across `index.html`, `privacy.html` and `support.html`.
 
 - Positioning: "Private Commitment Intelligence" (decisions, owners, deadlines, follow-through), with "meeting notes for Mac" kept nearby because few people know the term. The hero shows a static task list sample. Claim only what the app does: it has owners, due dates, overdue, waiting and to-review, but no at-risk status and no client or project tracking.
