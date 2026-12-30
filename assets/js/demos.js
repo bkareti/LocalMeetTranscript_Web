@@ -369,4 +369,34 @@
       });
     });
   }
+
+  /* ---------- 8. App Store launch: one confetti burst on load, and one when #download first shows ---------- */
+  function burst(host, n, spread) {
+    if (reduce || !host) return;
+    spread = Math.min(spread, window.innerWidth * 0.36); /* stays inside narrow screens, so nothing scrolls sideways */
+    var box = doc.createElement("span"), hues = ["cyan", "blue", "violet", "magenta"];
+    box.className = "launch-burst";
+    box.setAttribute("aria-hidden", "true");
+    for (var k = 0; k < n; k++) {
+      var bit = doc.createElement("i"), a = (k / n) * 2 * Math.PI, far = spread * (0.55 + Math.random() * 0.6);
+      bit.style.setProperty("--x", Math.round(Math.cos(a) * far) + "px");
+      bit.style.setProperty("--y", Math.round(Math.sin(a) * far * 0.6 - 24) + "px");
+      bit.style.setProperty("--r", Math.round(Math.random() * 540 - 270) + "deg");
+      bit.style.setProperty("--t", Math.round(1300 + Math.random() * 900) + "ms");
+      bit.style.setProperty("--c", "var(--brand-" + hues[k % 4] + ")");
+      box.appendChild(bit);
+    }
+    host.appendChild(box);
+    setTimeout(function () { box.remove(); }, 2400);
+  }
+  setTimeout(function () { burst($(".launch-wrap"), 32, 190); }, 900);
+
+  var cta = $("#download .cta-band");
+  if (cta) {
+    onView(cta, function (visible) {
+      if (!visible || cta.classList.contains("launched")) return;
+      cta.classList.add("launched");
+      setTimeout(function () { burst(cta, 40, 260); }, 400);
+    }, 0.4);
+  }
 })();

@@ -655,10 +655,91 @@ kbd {
 .faq details[open] summary::after { transform: rotate(-135deg) translateY(-3px); }
 .faq .answer { padding: 0 var(--space-5) var(--space-5); color: var(--color-text-secondary); display: grid; gap: var(--space-3); }
 
+/* ---------- Launch announcement ----------
+   Plays once: the icon lands, the pill unrolls from it, the border and a sheen sweep round, confetti
+   bursts (demos.js). Everything stops within 5 seconds; hover or focus runs the border again. */
+
+@property --launch-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+.launch-wrap { position: relative; max-width: 100%; }
+.launch-wrap::before {
+  content: "";
+  position: absolute;
+  inset: var(--space-1) var(--space-3);
+  z-index: -1;
+  border-radius: var(--radius-pill);
+  background: var(--brand-gradient);
+  filter: blur(18px);
+  opacity: 0.35;
+  animation: launch-glow 3.2s 700ms var(--ease-out) backwards;
+}
+.launch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: var(--space-1) var(--space-4) var(--space-1) var(--space-2);
+  overflow: hidden;
+  border: 1.5px solid var(--color-transparent);
+  border-radius: var(--radius-pill);
+  background:
+    linear-gradient(var(--color-bg-elevated), var(--color-bg-elevated)) padding-box,
+    conic-gradient(from var(--launch-angle), var(--brand-cyan), var(--brand-blue), var(--brand-violet), var(--brand-magenta), var(--brand-cyan)) border-box;
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  line-height: var(--line-height-snug);
+  text-align: left;
+  text-decoration: none;
+  animation: launch-unroll 900ms 450ms var(--ease-out) backwards, launch-spin 3.4s 450ms var(--ease-out) backwards;
+}
+.launch:hover, .launch:focus-visible { animation: launch-spin-again 1.8s var(--ease-out); }
+.launch:focus-visible { border-radius: var(--radius-pill); }
+.launch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, var(--color-transparent) 40%, var(--color-glow-cyan) 50%, var(--color-transparent) 60%);
+  transform: translateX(-100%);
+  pointer-events: none;
+  animation: launch-sheen 1.3s 1.3s ease-in-out 2;
+}
+.launch img { width: 28px; height: 28px; border-radius: var(--radius-icon); animation: launch-land 700ms var(--ease-out) backwards; }
+.launch b { font-weight: 700; }
+.launch svg { flex: none; width: 16px; height: 16px; color: var(--color-accent); transition: transform var(--duration-fast) var(--ease-out); }
+.launch:hover svg { transform: translateX(3px); }
+
+.launch-burst { position: absolute; top: 50%; left: 50%; z-index: 3; width: 0; height: 0; pointer-events: none; }
+.launch-burst i {
+  position: absolute;
+  width: 7px; height: 11px;
+  border-radius: 2px;
+  background: var(--c);
+  opacity: 0;
+  animation: launch-confetti var(--t) cubic-bezier(0.15, 0.7, 0.4, 1);
+}
+.launch-burst i:nth-child(3n) { width: 7px; height: 7px; border-radius: var(--radius-pill); }
+
+@keyframes launch-land { from { opacity: 0; transform: translateY(-36px) rotate(-30deg) scale(0.5); } 60% { opacity: 1; transform: translateY(3px) rotate(6deg) scale(1.12); } }
+@keyframes launch-unroll { from { clip-path: inset(0 calc(100% - 44px) 0 0 round 999px); } to { clip-path: inset(0 0 0 0 round 999px); } }
+@keyframes launch-spin { to { --launch-angle: 720deg; } }
+@keyframes launch-spin-again { to { --launch-angle: 360deg; } }
+@keyframes launch-sheen { to { transform: translateX(100%); } }
+@keyframes launch-glow { from { opacity: 0; } 35% { opacity: 0.9; } }
+@keyframes launch-confetti {
+  from { opacity: 1; transform: translate(0, 0) scale(0.3); }
+  55% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r)); }
+  to { opacity: 0; transform: translate(calc(var(--x) * 1.12), calc(var(--y) + 90px)) rotate(calc(var(--r) * 2)); }
+}
+
 /* ---------- Final CTA ---------- */
 
 .cta-band { text-align: center; display: grid; justify-items: center; gap: var(--space-5); }
 .cta-band img { width: 96px; height: 96px; border-radius: var(--radius-icon); box-shadow: 0 20px 60px -20px var(--color-window-glow); }
+.cta-band { position: relative; }
+.cta-band .launch-burst { top: 48px; }
+.cta-band.launched img { animation: launch-land 700ms var(--ease-out); }
 .cta-band h2 { font-size: var(--font-size-2xl); }
 .cta-band p { color: var(--color-text-secondary); font-size: var(--font-size-lg); max-width: 560px; }
 .cta-band .hero-note { color: var(--color-text-muted); font-size: var(--font-size-sm); }
@@ -798,6 +879,7 @@ kbd {
   .spec-list li { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
   .hero-actions .btn { width: 100%; }
   .hero .eyebrow { padding-inline: var(--space-3); font-size: 0.6875rem; letter-spacing: 0.08em; }
+  .launch { gap: var(--space-2); padding-right: var(--space-3); font-size: var(--font-size-xs); }
 }
 
 /* Four cards in a row on desktop; .feature-grid takes them to two, then one. */
